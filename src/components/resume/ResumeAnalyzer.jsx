@@ -40,7 +40,7 @@ function ResumeAnalyzer({ career }) {
           .map(r => r.language?.toLowerCase())
           .filter(Boolean);
 
-        missing.forEach((miss, idx) => {
+        missing.forEach((miss) => {
           if (repoLanguages.some(lang => miss.toLowerCase().includes(lang))) {
             bonus += 5;
           }
