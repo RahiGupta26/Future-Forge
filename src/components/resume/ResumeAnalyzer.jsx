@@ -23,7 +23,7 @@ function ResumeAnalyzer({ career }) {
       const missing = [];
 
       career.skills.forEach(skill => {
-        const skillWords = skill.name.toLowerCase().split(/[\s/\(\)]+/);
+        const skillWords = skill.name.toLowerCase().split(/[\s/(\)]+/);
         const isMatched = skillWords.some(word =>
           word.length > 2 && resumeLower.includes(word)
         );
