@@ -31,7 +31,7 @@ export function AuthProvider({ children }) {
     if (activeSession) {
       try {
         setUser(JSON.parse(activeSession));
-      } catch (err) {
+      } catch {
         localStorage.removeItem('futureforge_session');
         sessionStorage.removeItem('futureforge_session');
       }
