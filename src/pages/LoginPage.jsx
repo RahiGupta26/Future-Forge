@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
+import { useAuth } from '../context/useAuth';
 import InputField from '../components/common/InputField';
 import Toast from '../components/common/Toast';
 import { ZapIcon, MailIcon, LockIcon } from '../components/common/NeoIcons';

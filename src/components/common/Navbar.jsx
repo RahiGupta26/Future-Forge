@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { NavLink, Link, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { selectBookmarks, selectBookmarksCount, removeBookmark } from '../../store/slices/bookmarksSlice';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../context/useAuth';
 import ThemeToggle from './ThemeToggle';
 import { HeartIcon, LogOutDoorIcon, TrashIcon, ZapIcon, getInitials } from './NeoIcons';
 import '../../styles/Navbar.css';
