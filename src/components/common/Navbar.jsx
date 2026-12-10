@@ -4,7 +4,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { selectBookmarks, selectBookmarksCount, removeBookmark } from '../../store/slices/bookmarksSlice';
 import { useAuth } from '../../context/useAuth';
 import ThemeToggle from './ThemeToggle';
-import { HeartIcon, LogOutDoorIcon, TrashIcon, ZapIcon, getInitials } from './NeoIcons';
+import { HeartIcon, LogOutDoorIcon, TrashIcon, ZapIcon } from './NeoIcons';
+import { getInitials } from '../../utils/userUtils';
 import '../../styles/Navbar.css';
 
 function Navbar() {

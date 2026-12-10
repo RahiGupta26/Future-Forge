@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { testimonials } from '../../data/careerData';
-import { getInitials } from '../common/NeoIcons';
+import { getInitials } from '../../utils/userUtils';
 import '../../styles/Testimonials.css';
 
 const SIDE_TESTIMONIALS = {
