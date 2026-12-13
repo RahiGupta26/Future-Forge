@@ -30,6 +30,31 @@
   box-shadow: var(--shadow-lg);
 }
 
+.career-bookmark-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--bg-ivory);
+  color: #141210;
+  border-radius: 4px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.career-bookmark-btn.is-bookmarked {
+  background: var(--accent-soft-rose);
+  color: #141210;
+}
+
+body.dark-theme .career-bookmark-btn:not(.is-bookmarked) {
+  color: #ffffff;
+}
+
 .career-card-icon {
   width: 58px;
   height: 58px;

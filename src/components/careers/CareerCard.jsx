@@ -23,22 +23,7 @@ function CareerCard({ career }) {
         onClick={handleBookmarkClick}
         aria-label={isBookmarked ? 'Remove from saved' : 'Save career'}
         title={isBookmarked ? 'Remove from saved careers' : 'Save this career'}
-        className="bs-shadow-press"
-        style={{
-          position: 'absolute',
-          top: '20px',
-          right: '20px',
-          background: isBookmarked ? 'var(--accent-soft-rose)' : 'var(--bg-ivory)',
-          color: '#141210',
-          borderRadius: '4px',
-          width: '38px',
-          height: '38px',
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-          cursor: 'pointer',
-          zIndex: 2
-        }}
+        className={`career-bookmark-btn bs-shadow-press ${isBookmarked ? 'is-bookmarked' : ''}`}
       >
         <HeartIcon size={17} filled={isBookmarked} />
       </button>

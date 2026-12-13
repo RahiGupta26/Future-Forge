@@ -72,7 +72,7 @@ function SimulatorPage() {
             className="bs-shadow-press"
             style={{
               background: isBookmarked ? 'var(--accent-soft-rose)' : 'var(--bg-secondary)',
-              color: '#141210',
+              color: isBookmarked ? '#141210' : 'var(--text-primary)',
               borderRadius: '4px',
               padding: '8px 16px',
               cursor: 'pointer',
@@ -84,7 +84,7 @@ function SimulatorPage() {
               gap: '6px'
             }}
           >
-            {isBookmarked ? <HeartIcon size={16} filled /> : <HeartIcon size={16} />}
+            <HeartIcon size={16} filled={isBookmarked} />
             <span>{isBookmarked ? 'Saved in Redux' : 'Bookmark Career'}</span>
           </button>
         </div>
