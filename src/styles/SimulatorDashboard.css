@@ -1,30 +1,31 @@
+/* Neoflux Simulator Dashboard */
 .simulator-dashboard {
-    padding: 100px 0 40px;
-    min-height: 100vh;
+    padding: 20px 0 40px;
 }
 
 .simulator-header {
     text-align: center;
-    margin-bottom: 48px;
-    animation: fadeInUp 0.6s ease;
+    margin-bottom: 36px;
+    animation: neoEnter 0.5s ease;
 }
 
 .simulator-career-icon {
-    font-size: 4rem;
-    margin-bottom: 16px;
+    font-size: 3.2rem;
+    margin-bottom: 12px;
     display: inline-block;
-    animation: bounceIn 0.8s ease;
+    animation: bounceIn 0.6s ease;
 }
 
 .simulator-career-title {
     font-family: var(--font-display);
-    font-size: 2.5rem;
+    font-size: 2.2rem;
     font-weight: 800;
     margin-bottom: 8px;
+    color: var(--text-primary);
 }
 
 .simulator-career-tagline {
-    font-size: 1.1rem;
+    font-size: 1.22rem;
     color: var(--text-secondary);
 }
 
@@ -32,59 +33,63 @@
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 48px;
-    padding: 0 24px;
+    gap: 10px;
+    margin-bottom: 40px;
+    padding: 0 12px;
 }
 
 .simulator-tab {
-    padding: 12px 24px;
-    border-radius: var(--radius-full);
+    padding: 10px 18px;
+    border-radius: 4px;
     background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    font-weight: 500;
-    font-size: 0.9rem;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-btn);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 1.04rem;
     cursor: pointer;
-    transition: all var(--transition-normal);
+    transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, color 0.15s ease;
     display: flex;
     align-items: center;
     gap: 8px;
-    font-family: var(--font-primary);
+    font-family: var(--font-display);
 }
 
 .simulator-tab:hover {
-    border-color: var(--accent-primary);
-    color: var(--accent-primary);
+    background: var(--accent-secondary);
+    color: #141210;
+    transform: translate(2px, 2px);
+    box-shadow: none;
 }
 
 .simulator-tab.active {
-    background: var(--accent-gradient);
-    color: white;
-    border-color: transparent;
-    box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    border-color: #000000;
+    transform: translate(2px, 2px);
+    box-shadow: none;
 }
 
 .simulator-tab-icon {
-    font-size: 1.1rem;
+    font-size: 1rem;
 }
 
 .simulator-content {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 24px;
-    animation: fadeInUp 0.4s ease;
+    padding: 0;
+    animation: neoEnter 0.35s ease;
 }
 
 @media (max-width: 768px) {
     .simulator-career-title {
-        font-size: 1.8rem;
+        font-size: 1.7rem;
     }
     .simulator-tabs {
-        gap: 6px;
+        gap: 8px;
     }
     .simulator-tab {
-        padding: 8px 16px;
-        font-size: 0.8rem;
+        padding: 8px 14px;
+        font-size: 0.95rem;
     }
 }

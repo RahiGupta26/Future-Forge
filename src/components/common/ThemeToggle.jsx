@@ -1,4 +1,5 @@
 import { useTheme } from '../../context/ThemeContext';
+import { SunIcon, MoonIcon } from './NeoIcons';
 
 function ThemeToggle() {
   const { isDark, toggleTheme } = useTheme();
@@ -10,7 +11,7 @@ function ThemeToggle() {
       aria-label="Toggle theme"
       title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      {isDark ? '☀️' : '🌙'}
+      {isDark ? <SunIcon size={18} /> : <MoonIcon size={18} />}
     </button>
   );
 }

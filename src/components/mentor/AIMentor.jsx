@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import ChatMessage from './ChatMessage.jsx';
+import { BrainIcon } from '../common/NeoIcons';
 import '../../styles/AIMentor.css';
 
 const GEMINI_API_KEY = import.meta.env.VITE_GEMINI_API_KEY || '';
@@ -129,7 +130,9 @@ function AIMentor({ career }) {
 
             {loading && (
               <div className="chat-message mentor">
-                <div className="chat-message-avatar">🧠</div>
+                <div className="chat-message-avatar">
+                  <BrainIcon size={17} />
+                </div>
                 <div className="chat-message-bubble">
                   <div className="mentor-typing">
                     <div className="mentor-typing-dot"></div>

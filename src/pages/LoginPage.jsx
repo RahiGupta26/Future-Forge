@@ -3,6 +3,7 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import InputField from '../components/common/InputField';
 import Toast from '../components/common/Toast';
+import { ZapIcon, MailIcon, LockIcon } from '../components/common/NeoIcons';
 import '../styles/Auth.css';
 
 function LoginPage() {
@@ -88,7 +89,9 @@ function LoginPage() {
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-logo">
-            <span className="auth-logo-icon">⚡</span>
+            <span className="auth-logo-icon">
+              <ZapIcon size={19} />
+            </span>
             <span className="auth-logo-text">Future Forge</span>
           </div>
           <h2 className="auth-title">Welcome Back</h2>
@@ -96,32 +99,36 @@ function LoginPage() {
         </div>
 
         <div style={{
-          background: 'var(--bg-tertiary)',
-          border: '1px dashed var(--accent-primary)',
-          borderRadius: 'var(--radius-sm)',
-          padding: '10px 14px',
-          marginBottom: '20px',
+          background: 'var(--bg-ivory)',
+          border: '2px solid var(--border-color)',
+          boxShadow: 'var(--shadow-btn)',
+          borderRadius: '0px',
+          padding: '12px 14px',
+          marginBottom: '22px',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          fontSize: '0.82rem'
+          gap: '12px',
+          fontSize: '0.98rem'
         }}>
           <div>
-            <strong style={{ color: 'var(--accent-primary)' }}>Demo Account:</strong>
-            <div style={{ color: 'var(--text-secondary)' }}>demo@futureforge.com / Password123!</div>
+            <strong style={{ color: 'var(--accent-primary)', fontFamily: 'var(--font-mono)', textTransform: 'uppercase', fontSize: '0.9rem' }}>Demo Account:</strong>
+            <div style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-mono)', fontSize: '0.94rem', marginTop: '2px' }}>demo@futureforge.com / Password123!</div>
           </div>
           <button
             type="button"
             onClick={handleDemoFill}
+            className="bs-shadow-press"
             style={{
-              background: 'var(--accent-gradient)',
-              color: 'white',
-              border: 'none',
-              borderRadius: 'var(--radius-sm)',
-              padding: '6px 12px',
-              fontSize: '0.78rem',
+              background: 'var(--accent-secondary)',
+              color: '#141210',
+              borderRadius: '4px',
+              padding: '7px 12px',
+              fontFamily: 'var(--font-display)',
+              fontSize: '0.94rem',
               cursor: 'pointer',
-              fontWeight: 600
+              fontWeight: 700,
+              whiteSpace: 'nowrap'
             }}
           >
             Auto Fill
@@ -137,7 +144,7 @@ function LoginPage() {
             onChange={handleChange}
             placeholder="you@example.com"
             error={errors.email}
-            icon="✉️"
+            icon={<MailIcon size={16} />}
             required
             autoComplete="email"
           />
@@ -150,7 +157,7 @@ function LoginPage() {
             onChange={handleChange}
             placeholder="Enter your password"
             error={errors.password}
-            icon="🔑"
+            icon={<LockIcon size={16} />}
             required
             autoComplete="current-password"
           />
@@ -164,7 +171,7 @@ function LoginPage() {
               />
               <span>Remember me</span>
             </label>
-            <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
+            <span style={{ fontSize: '1rem', color: 'var(--text-muted)' }}>
               Saved in localStorage
             </span>
           </div>

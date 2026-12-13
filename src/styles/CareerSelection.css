@@ -1,3 +1,4 @@
+/* Neoflux Career Selection */
 .career-selection {
   padding: 80px 0;
 }
@@ -13,86 +14,95 @@
 
 .career-card {
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  padding: 32px;
+  border-radius: 0px;
+  padding: 28px;
   border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   cursor: pointer;
-  transition: all var(--transition-normal);
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.2s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
-  overflow: hidden;
-}
-
-.career-card::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  opacity: 0;
-  transition: opacity var(--transition-normal);
-  border-radius: var(--radius-lg);
-  pointer-events: none;
+  display: flex;
+  flex-direction: column;
 }
 
 .career-card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-xl);
-}
-
-.career-card:hover::after {
-  opacity: 0.05;
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .career-card-icon {
-  font-size: 3rem;
-  margin-bottom: 16px;
-  display: inline-block;
-  transition: transform var(--transition-normal);
+  width: 58px;
+  height: 58px;
+  font-size: 2rem;
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-secondary);
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 0 #000000;
+  transition: transform var(--transition-normal), background-color var(--transition-normal);
 }
 
 .career-card:hover .career-card-icon {
-  transform: scale(1.2);
-  animation: bounceIn 0.5s ease;
+  transform: rotate(-4deg) scale(1.06);
+  background: var(--accent-soft-rose);
 }
 
 .career-card-title {
   font-family: var(--font-display);
-  font-size: 1.4rem;
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
   color: var(--text-primary);
   margin-bottom: 8px;
+  letter-spacing: -0.015em;
 }
 
 .career-card-tagline {
-  font-size: 0.9rem;
+  font-size: 1.08rem;
   color: var(--text-secondary);
-  line-height: 1.5;
-  margin-bottom: 20px;
+  line-height: 1.55;
+  margin-bottom: 18px;
+  flex: 1;
 }
 
 .career-card-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 10px 20px;
-  border-radius: var(--radius-full);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: white;
-  transition: all var(--transition-normal);
+  padding: 11px 18px;
+  background: var(--accent-primary);
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.06rem;
+  color: #FFFFFF;
+  width: fit-content;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .career-card-cta:hover {
-  transform: translateX(4px);
+  background: var(--accent-primary-hover);
+  color: #FFFFFF;
+  transform: translateY(4px);
+  box-shadow: var(--shadow-btn);
+}
+
+.career-card-cta:active {
+  transform: translate(4px, 8px);
+  box-shadow: none;
 }
 
 .career-card-cta-arrow {
-  transition: transform var(--transition-fast);
+  display: inline-block;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.career-card:hover .career-card-cta-arrow {
-  transform: translateX(4px);
+.career-card-cta:hover .career-card-cta-arrow {
+  transform: translate(4px, -2px);
 }
 
 @media (max-width: 1024px) {

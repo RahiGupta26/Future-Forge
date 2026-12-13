@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import InputField from '../components/common/InputField';
 import Toast from '../components/common/Toast';
+import { ZapIcon, UserIcon, MailIcon, LockIcon } from '../components/common/NeoIcons';
 import '../styles/Auth.css';
 
 function SignUpPage() {
@@ -114,7 +115,9 @@ function SignUpPage() {
       <div className="auth-card">
         <div className="auth-header">
           <div className="auth-logo">
-            <span className="auth-logo-icon">⚡</span>
+            <span className="auth-logo-icon">
+              <ZapIcon size={19} />
+            </span>
             <span className="auth-logo-text">Future Forge</span>
           </div>
           <h2 className="auth-title">Create an Account</h2>
@@ -130,7 +133,7 @@ function SignUpPage() {
             onChange={handleChange}
             placeholder="e.g. Alex Morgan"
             error={errors.name}
-            icon="👤"
+            icon={<UserIcon size={16} />}
             required
             autoComplete="name"
           />
@@ -143,7 +146,7 @@ function SignUpPage() {
             onChange={handleChange}
             placeholder="you@example.com"
             error={errors.email}
-            icon="✉️"
+            icon={<MailIcon size={16} />}
             required
             autoComplete="email"
           />
@@ -156,14 +159,14 @@ function SignUpPage() {
             onChange={handleChange}
             placeholder="Minimum 6 characters"
             error={errors.password}
-            icon="🔑"
+            icon={<LockIcon size={16} />}
             required
             autoComplete="new-password"
           />
 
           {formData.password && (
             <div className="password-strength-container" style={{ marginTop: '-8px', marginBottom: '16px' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', marginBottom: '4px' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.96rem', marginBottom: '4px' }}>
                 <span style={{ color: 'var(--text-secondary)' }}>Password Strength:</span>
                 <span style={{ color: strength.color, fontWeight: 600 }}>{strength.label}</span>
               </div>
@@ -188,7 +191,7 @@ function SignUpPage() {
             onChange={handleChange}
             placeholder="Re-enter your password"
             error={errors.confirmPassword}
-            icon="🔒"
+            icon={<LockIcon size={16} />}
             required
             autoComplete="new-password"
           />

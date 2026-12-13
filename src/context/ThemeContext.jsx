@@ -5,7 +5,7 @@ const ThemeContext = createContext(null);
 export function ThemeProvider({ children }) {
   const [isDark, setIsDark] = useState(() => {
     const saved = localStorage.getItem('futureforge_theme');
-    return saved ? saved === 'dark' : true; // Default to dark theme for modern look
+    return saved ? saved === 'dark' : false; // Default to Neoflux warm cream theme
   });
 
   useEffect(() => {

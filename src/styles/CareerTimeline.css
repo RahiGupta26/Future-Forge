@@ -1,12 +1,12 @@
 .career-timeline {
-  animation: fadeInUp 0.5s ease;
+  animation: neoEnter 0.45s ease;
 }
 
 .career-timeline-title {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 32px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 28px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -14,7 +14,7 @@
 
 .timeline-container {
   position: relative;
-  max-width: 800px;
+  max-width: 840px;
   margin: 0 auto;
 }
 
@@ -31,7 +31,7 @@
 .timeline-item {
   display: flex;
   align-items: center;
-  margin-bottom: 48px;
+  margin-bottom: 40px;
   position: relative;
 }
 
@@ -46,48 +46,51 @@
 .timeline-item-content {
   width: 45%;
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  border: 1px solid var(--border-color);
-  transition: all var(--transition-normal);
+  border-radius: 0px;
+  padding: 22px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .timeline-item-content:hover {
-  border-color: var(--accent-primary);
   box-shadow: var(--shadow-lg);
-  transform: translateY(-2px);
+  transform: translate(-2px, -2px);
 }
 
 .timeline-item-dot {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
-  width: 20px;
-  height: 20px;
-  background: var(--accent-gradient);
-  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  background: var(--accent-secondary) !important;
+  border: 2px solid #000000;
+  border-radius: 0px;
   z-index: 1;
-  box-shadow: 0 0 0 4px var(--bg-primary);
+  box-shadow: 2px 2px 0 0 #000000;
 }
 
 .timeline-year {
-  font-family: var(--font-display);
+  font-family: var(--font-mono);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.98rem;
   color: var(--accent-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
   margin-bottom: 4px;
 }
 
 .timeline-milestone {
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.2rem;
   color: var(--text-primary);
   margin-bottom: 8px;
 }
 
 .timeline-description {
-  font-size: 0.9rem;
+  font-size: 1.06rem;
   color: var(--text-secondary);
   line-height: 1.6;
 }
@@ -96,18 +99,18 @@
   .timeline-line {
     left: 20px;
   }
-  
+
   .timeline-item,
   .timeline-item:nth-child(odd),
   .timeline-item:nth-child(even) {
     flex-direction: row;
     padding-left: 48px;
   }
-  
+
   .timeline-item-content {
     width: 100%;
   }
-  
+
   .timeline-item-dot {
     left: 20px;
   }

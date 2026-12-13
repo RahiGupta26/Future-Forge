@@ -1,19 +1,20 @@
-/* ai mentor */
+/* Neoflux AI Mentor */
 .ai-mentor {
-  padding: 80px 0;
-  background: var(--bg-tertiary);
+  padding: 24px 0 60px;
+  background: transparent;
 }
 
 .ai-mentor-container {
-  max-width: 800px;
+  max-width: 840px;
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .mentor-chat {
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
+  border-radius: 0px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
   overflow: hidden;
 }
 
@@ -21,16 +22,18 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  padding: 20px 24px;
-  background: var(--accent-gradient);
-  color: white;
+  padding: 18px 24px;
+  background: #141210;
+  color: #F7F0D4;
+  border-bottom: 2px solid #000000;
 }
 
 .mentor-avatar {
   width: 44px;
   height: 44px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
+  background: #EBB956;
+  border: 2px solid #000000;
+  border-radius: 0px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -39,19 +42,23 @@
 
 .mentor-info h3 {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: #F7F0D4;
 }
 
 .mentor-info p {
-  font-size: 0.8rem;
-  opacity: 0.8;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  color: #EBB956;
+  margin-top: 2px;
 }
 
 .mentor-chat-body {
   padding: 24px;
-  max-height: 400px;
+  max-height: 420px;
   overflow-y: auto;
+  background: var(--bg-ivory);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -61,7 +68,7 @@
   display: flex;
   gap: 12px;
   max-width: 85%;
-  animation: fadeInUp 0.3s ease;
+  animation: neoEnter 0.25s ease;
 }
 
 .chat-message.user {
@@ -73,7 +80,9 @@
   width: 36px;
   height: 36px;
   min-width: 36px;
-  border-radius: 50%;
+  border-radius: 0px;
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 0 #000000;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -81,44 +90,45 @@
 }
 
 .chat-message.mentor .chat-message-avatar {
-  background: var(--accent-primary);
-  color: white;
+  background: var(--accent-secondary);
+  color: #141210;
 }
 
 .chat-message.user .chat-message-avatar {
-  background: var(--bg-tertiary);
+  background: var(--accent-primary);
+  color: #FFFFFF;
 }
 
 .chat-message-bubble {
   padding: 12px 16px;
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
+  border-radius: 0px;
+  border: 2px solid var(--border-color);
+  box-shadow: 3px 3px 0 0 #000000;
+  font-size: 1.08rem;
   line-height: 1.6;
 }
 
 .chat-message.mentor .chat-message-bubble {
-  background: var(--bg-tertiary);
+  background: var(--bg-secondary);
   color: var(--text-primary);
-  border-bottom-left-radius: 4px;
 }
 
 .chat-message.user .chat-message-bubble {
   background: var(--accent-primary);
-  color: white;
-  border-bottom-right-radius: 4px;
+  color: #FFFFFF;
 }
 
 .mentor-typing {
   display: flex;
   gap: 4px;
-  padding: 8px 0;
+  padding: 6px 0;
 }
 
 .mentor-typing-dot {
   width: 8px;
   height: 8px;
-  background: var(--text-muted);
-  border-radius: 50%;
+  background: var(--accent-primary);
+  border: 1px solid #000000;
   animation: typingBounce 1.4s ease-in-out infinite;
 }
 
@@ -132,33 +142,37 @@
 
 @keyframes typingBounce {
   0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-8px); }
+  30% { transform: translateY(-6px); }
 }
 
 .mentor-questions {
   padding: 16px 24px;
-  border-top: 1px solid var(--border-color);
+  border-top: 2px solid var(--border-color);
+  background: var(--bg-secondary);
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 10px;
 }
 
 .mentor-question-btn {
-  padding: 8px 16px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-full);
-  font-size: 0.85rem;
-  color: var(--text-secondary);
+  padding: 8px 14px;
+  background: var(--bg-ivory);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0 0 #000000;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
   cursor: pointer;
-  transition: all var(--transition-fast);
-  font-family: var(--font-primary);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  font-family: var(--font-display);
 }
 
-.mentor-question-btn:hover {
-  background: var(--accent-primary);
-  color: white;
-  border-color: var(--accent-primary);
+.mentor-question-btn:hover:not(:disabled) {
+  background: var(--accent-secondary);
+  color: #141210;
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
 .mentor-question-btn:disabled {
@@ -166,11 +180,10 @@
   cursor: not-allowed;
 }
 
-
 .mentor-input-bar {
   padding: 16px 24px;
   background: var(--bg-secondary);
-  border-top: 1px solid var(--border-color);
+  border-top: 2px solid var(--border-color);
   display: flex;
   gap: 12px;
   align-items: center;
@@ -178,38 +191,47 @@
 
 .mentor-text-input {
   flex: 1;
-  padding: 12px 18px;
-  border-radius: var(--radius-full);
-  border: 1px solid var(--border-color);
-  background: var(--bg-tertiary);
+  padding: 12px 16px;
+  border-radius: 4px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-md);
+  background: var(--bg-secondary);
   color: var(--text-primary);
-  font-size: 0.95rem;
+  font-size: 1.1rem;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: box-shadow 0.15s ease;
 }
 
 .mentor-text-input:focus {
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+  box-shadow: var(--shadow-xs);
 }
 
 .mentor-send-btn {
-  padding: 12px 20px;
-  border-radius: var(--radius-full);
-  background: var(--accent-gradient);
-  color: white;
-  border: none;
-  font-weight: 600;
-  font-size: 0.95rem;
+  padding: 12px 22px;
+  border-radius: 4px;
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border: 2px solid #000000;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 6px;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .mentor-send-btn:hover:not(:disabled) {
-  transform: scale(1.03);
+  background: var(--accent-primary-hover);
+  transform: translateY(4px);
+  box-shadow: var(--shadow-btn);
+}
+
+.mentor-send-btn:active:not(:disabled) {
+  transform: translate(4px, 8px);
+  box-shadow: none;
 }
 
 .mentor-send-btn:disabled {
@@ -218,9 +240,11 @@
 }
 
 .mentor-api-badge {
-  font-size: 0.75rem;
-  background: rgba(255, 255, 255, 0.2);
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  background: #EBB956;
+  color: #141210;
+  padding: 3px 8px;
+  border: 1px solid #000000;
   margin-left: auto;
 }

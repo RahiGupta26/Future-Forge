@@ -1,8 +1,10 @@
+import { useCallback, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/common/Navbar';
 import Footer from './components/common/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
 import ProtectedRoute from './components/common/ProtectedRoute';
+import Preloader from './components/common/Preloader';
 
 import HomePage from './pages/HomePage';
 import CareersPage from './pages/CareersPage';
@@ -18,10 +20,35 @@ import './styles/common.css';
 import './App.css';
 // app
 function App() {
+  const [preloaderPhase, setPreloaderPhase] = useState('loading');
+
+  const handleStartReveal = useCallback(() => {
+    setPreloaderPhase((prev) => (prev === 'done' ? 'done' : 'revealing'));
+  }, []);
+
+  const handleComplete = useCallback(() => {
+    setPreloaderPhase('done');
+  }, []);
+
+  const containerClass = [
+    'app-container',
+    preloaderPhase === 'loading' ? 'app-container--preloading' : '',
+    preloaderPhase === 'revealing' ? 'app-container--revealing' : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+
   return (
-    <div className="app-container">
-      <ScrollToTop />
-      <Navbar />
+    <>
+      {preloaderPhase !== 'done' && (
+        <Preloader
+          onStartReveal={handleStartReveal}
+          onComplete={handleComplete}
+        />
+      )}
+      <div className={containerClass}>
+        <ScrollToTop />
+        <Navbar />
 
       <main className="app-main-content">
         <Routes>
@@ -44,7 +71,8 @@ function App() {
       </main>
 
       <Footer />
-    </div>
+      </div>
+    </>
   );
 }
 

@@ -1,5 +1,5 @@
 .skills-roadmap {
-  animation: fadeInUp 0.4s ease;
+  animation: neoEnter 0.4s ease;
 }
 
 .skills-roadmap-header {
@@ -10,13 +10,13 @@
   gap: 16px;
   margin-bottom: 28px;
   padding-bottom: 20px;
-  border-bottom: 1px solid var(--border-color);
+  border-bottom: 2px solid var(--border-color);
 }
 
 .skills-roadmap-title {
   font-family: var(--font-display);
   font-size: 1.6rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-primary);
   display: flex;
   align-items: center;
@@ -30,20 +30,23 @@
 
 .skills-roadmap-subtitle {
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 1.12rem;
   margin: 0;
-  max-width: 650px;
-  line-height: 1.5;
+  max-width: 680px;
+  line-height: 1.55;
 }
 
 .skills-total-badge {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
+  background: var(--accent-secondary);
+  border: 2px solid #000000;
+  box-shadow: 3px 3px 0 0 #000000;
   padding: 6px 14px;
-  border-radius: var(--radius-full);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--accent-primary);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #141210;
 }
 
 .skills-categories-grid {
@@ -54,18 +57,18 @@
 
 .skills-category-card {
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
+  border-radius: 0px;
   padding: 24px;
-  border: 1px solid var(--border-color);
-  box-shadow: var(--shadow-sm);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .skills-category-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lg);
 }
 
 .skills-category-header {
@@ -83,11 +86,13 @@
 }
 
 .skills-category-icon {
-  font-size: 1.5rem;
-  background: var(--bg-tertiary);
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-sm);
+  font-size: 1.4rem;
+  background: var(--accent-secondary);
+  border: 2px solid #000000;
+  box-shadow: 2px 2px 0 0 #000000;
+  width: 42px;
+  height: 42px;
+  border-radius: 0px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -96,30 +101,30 @@
 
 .skills-category-title {
   font-family: var(--font-display);
-  font-size: 1.05rem;
-  font-weight: 700;
+  font-size: 1.1rem;
+  font-weight: 800;
   color: var(--text-primary);
   margin: 0 0 4px 0;
 }
 
 .skills-category-desc {
-  font-size: 0.82rem;
-  color: var(--text-muted);
+  font-size: 1rem;
+  color: var(--text-secondary);
   margin: 0;
-  line-height: 1.35;
+  line-height: 1.45;
 }
 
 .skills-category-count {
-  padding: 2px 8px;
-  border-radius: var(--radius-full);
-  font-size: 0.75rem;
-  font-weight: 600;
-  background: var(--bg-tertiary);
-  color: var(--text-secondary);
-  border: 1px solid var(--border-color);
+  padding: 2px 10px;
+  border-radius: 0px;
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  background: #141210;
+  color: #EBB956;
+  border: 2px solid #000000;
 }
 
-/* Clean, Simple Skill Tag Pills */
 .skills-tags-container {
   display: flex;
   flex-wrap: wrap;
@@ -130,27 +135,29 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 15px;
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  font-size: 0.9rem;
-  font-weight: 500;
+  padding: 8px 13px;
+  background: var(--bg-ivory);
+  border: 2px solid var(--border-color);
+  box-shadow: 2px 2px 0 0 #000000;
+  border-radius: 4px;
+  font-size: 1.04rem;
+  font-weight: 600;
   color: var(--text-primary);
-  transition: all 0.2s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
   user-select: none;
 }
 
 .skill-pill:hover {
-  background: var(--bg-primary);
-  border-color: var(--pill-accent, var(--accent-primary));
-  transform: translateY(-1px);
+  background: var(--accent-secondary);
+  color: #141210;
+  transform: translate(1px, 1px);
+  box-shadow: none;
 }
 
 .skill-pill-bullet {
-  color: var(--pill-accent, var(--accent-primary));
+  color: var(--accent-primary);
   font-size: 0.85rem;
-  font-weight: 700;
+  font-weight: 800;
 }
 
 .skill-pill-name {

@@ -9,7 +9,7 @@ const INITIAL_USERS = [
     name: 'Demo Student',
     email: 'demo@futureforge.com',
     password: 'Password123!',
-    avatar: '👨‍💻',
+    avatar: '',
     createdAt: new Date().toISOString()
   }
 ];
@@ -66,7 +66,7 @@ export function AuthProvider({ children }) {
       name: name.trim(),
       email: normalizedEmail,
       password: password, // In production, this would be hashed
-      avatar: '👤',
+      avatar: '',
       createdAt: new Date().toISOString()
     };
 
@@ -109,7 +109,7 @@ export function AuthProvider({ children }) {
       id: matchedUser.id,
       name: matchedUser.name,
       email: matchedUser.email,
-      avatar: matchedUser.avatar || '👤',
+      avatar: '',
       createdAt: matchedUser.createdAt
     };
 

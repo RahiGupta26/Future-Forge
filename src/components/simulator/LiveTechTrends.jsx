@@ -13,15 +13,30 @@ function LiveTechTrends({ career }) {
     switch (id) {
       case 'software-engineer':
         return 'javascript';
+      case 'web-developer':
+        return 'webdev';
+      case 'frontend-developer':
+        return 'frontend';
+      case 'backend-developer':
+        return 'backend';
+      case 'vibe-coding':
+        return 'productivity';
+      case 'ai-engineer':
+        return 'ai';
+      case 'machine-learning-engineer':
+        return 'machinelearning';
       case 'data-scientist':
+      case 'data-analyst':
         return 'datascience';
       case 'cloud-architect':
         return 'devops';
       case 'cybersecurity-analyst':
         return 'security';
-      case 'ux-ui-designer':
+      case 'ux-designer':
         return 'design';
-      case 'mobile-app-developer':
+      case 'video-editor':
+        return 'creative';
+      case 'mobile-developer':
         return 'mobile';
       default:
         return 'career';
@@ -114,7 +129,7 @@ function LiveTechTrends({ career }) {
           }}>
             🌐 Live Industry Trends & Tech News
           </h2>
-          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '0.95rem' }}>
+          <p style={{ margin: 0, color: 'var(--text-secondary)', fontSize: '1.12rem' }}>
             Real-time insights consumed from Dev.to REST API for modern <strong>#{currentTag}</strong> workflows.
           </p>
         </div>
@@ -126,12 +141,13 @@ function LiveTechTrends({ career }) {
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Filter articles..."
             style={{
-              padding: '8px 14px 8px 34px',
-              borderRadius: 'var(--radius-full)',
-              border: '1px solid var(--border-color)',
+              padding: '9px 14px 9px 36px',
+              borderRadius: '4px',
+              border: '2px solid var(--border-color)',
               background: 'var(--bg-secondary)',
               color: 'var(--text-primary)',
-              fontSize: '0.88rem',
+              boxShadow: 'var(--shadow-btn)',
+              fontSize: '1.04rem',
               outline: 'none',
               width: '100%'
             }}
@@ -145,23 +161,23 @@ function LiveTechTrends({ career }) {
       {error && (
         <div style={{
           padding: '24px',
-          background: 'rgba(239, 68, 68, 0.1)',
-          border: '1px solid rgba(239, 68, 68, 0.3)',
-          borderRadius: 'var(--radius-md)',
+          background: 'var(--bg-secondary)',
+          border: '2px solid #D04060',
+          boxShadow: '4px 4px 0 0 #D04060',
+          borderRadius: '0px',
           textAlign: 'center',
-          color: '#EF4444',
+          color: '#D04060',
           marginBottom: '24px'
         }}>
-          <p style={{ margin: '0 0 12px 0', fontWeight: 500 }}>{error}</p>
+          <p style={{ margin: '0 0 12px 0', fontWeight: 600 }}>{error}</p>
           <button
             onClick={() => fetchArticles(page, false)}
+            className="bs-shadow-drop"
             style={{
               padding: '8px 20px',
-              background: '#EF4444',
+              background: '#D04060',
               color: 'white',
-              border: 'none',
-              borderRadius: 'var(--radius-sm)',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer'
             }}
           >
@@ -173,19 +189,19 @@ function LiveTechTrends({ career }) {
       <div style={{
         display: 'grid',
         gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-        gap: '20px'
+        gap: '22px'
       }}>
         {displayedArticles.map((article) => (
           <article
             key={article.id}
             style={{
               background: 'var(--bg-secondary)',
-              border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-md)',
+              border: '2px solid var(--border-color)',
+              borderRadius: '0px',
               padding: '20px',
               display: 'flex',
               flexDirection: 'column',
-              boxShadow: 'var(--shadow-sm)',
+              boxShadow: 'var(--shadow-card)',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease'
             }}
           >
@@ -197,7 +213,8 @@ function LiveTechTrends({ career }) {
                   width: '100%',
                   height: '140px',
                   objectFit: 'cover',
-                  borderRadius: 'var(--radius-sm)',
+                  border: '2px solid var(--border-color)',
+                  borderRadius: '0px',
                   marginBottom: '14px'
                 }}
               />
@@ -207,30 +224,31 @@ function LiveTechTrends({ career }) {
               <img
                 src={article.user.profile_image_90}
                 alt={article.user.name}
-                style={{ width: '28px', height: '28px', borderRadius: '50%' }}
+                style={{ width: '28px', height: '28px', borderRadius: '50%', border: '1.5px solid #000' }}
               />
-              <span style={{ fontSize: '0.82rem', color: 'var(--text-muted)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.94rem', color: 'var(--text-secondary)' }}>
                 {article.user.name}
               </span>
-              <span style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginLeft: 'auto' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--text-secondary)', marginLeft: 'auto' }}>
                 {article.reading_time_minutes} min read
               </span>
             </div>
 
             <h3 style={{
-              fontSize: '1.05rem',
-              fontWeight: 700,
+              fontFamily: 'var(--font-display)',
+              fontSize: '1.08rem',
+              fontWeight: 800,
               color: 'var(--text-primary)',
               margin: '0 0 10px 0',
-              lineHeight: 1.4
+              lineHeight: 1.35
             }}>
               {article.title}
             </h3>
 
             <p style={{
-              fontSize: '0.85rem',
+              fontSize: '1.02rem',
               color: 'var(--text-secondary)',
-              lineHeight: 1.5,
+              lineHeight: 1.55,
               margin: '0 0 16px 0',
               flex: 1
             }}>
@@ -242,23 +260,29 @@ function LiveTechTrends({ career }) {
               justifyContent: 'space-between',
               alignItems: 'center',
               paddingTop: '12px',
-              borderTop: '1px solid var(--border-color)',
-              fontSize: '0.8rem'
+              borderTop: '2px solid var(--border-color)',
+              fontSize: '0.96rem'
             }}>
-              <span style={{ color: 'var(--text-muted)' }}>
+              <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--text-secondary)' }}>
                 💖 {article.positive_reactions_count} reactions
               </span>
               <a
                 href={article.url}
                 target="_blank"
                 rel="noreferrer"
+                className="bs-arrow-slide"
                 style={{
                   color: 'var(--accent-primary)',
-                  fontWeight: 600,
-                  textDecoration: 'none'
+                  fontFamily: 'var(--font-display)',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '4px'
                 }}
               >
-                Read Article →
+                <span>Read Article</span>
+                <span className="bs-arrow-slide-target">↗</span>
               </a>
             </div>
           </article>
@@ -269,7 +293,7 @@ function LiveTechTrends({ career }) {
       {loading && (
         <div style={{ textAlign: 'center', padding: '40px 0' }}>
           <div className="spinner" style={{ margin: '0 auto 12px auto' }}></div>
-          <span style={{ color: 'var(--text-secondary)', fontSize: '0.9rem' }}>
+          <span style={{ color: 'var(--text-secondary)', fontSize: '1.06rem' }}>
             Fetching latest {currentTag} industry dispatches...
           </span>
         </div>
@@ -279,16 +303,15 @@ function LiveTechTrends({ career }) {
         <div style={{ textAlign: 'center', marginTop: '36px' }}>
           <button
             onClick={handleLoadMore}
+            className="bs-shadow-drop"
             style={{
               padding: '10px 28px',
               background: 'var(--bg-secondary)',
-              border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-full)',
               color: 'var(--text-primary)',
-              fontWeight: 600,
-              fontSize: '0.9rem',
-              cursor: 'pointer',
-              boxShadow: 'var(--shadow-sm)'
+              fontFamily: 'var(--font-display)',
+              fontWeight: 700,
+              fontSize: '1.08rem',
+              cursor: 'pointer'
             }}
           >
             Load More Articles (Page {page + 1}) ↓

@@ -1,12 +1,12 @@
 .top-companies {
-  animation: fadeInUp 0.5s ease;
+  animation: neoEnter 0.45s ease;
 }
 
 .top-companies-title {
   font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  margin-bottom: 32px;
+  font-size: 1.7rem;
+  font-weight: 800;
+  margin-bottom: 24px;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -14,29 +14,32 @@
 
 .companies-filter {
   display: flex;
-  gap: 8px;
+  gap: 10px;
   margin-bottom: 24px;
   flex-wrap: wrap;
 }
 
 .companies-filter-btn {
   padding: 8px 16px;
-  border-radius: var(--radius-full);
+  border-radius: 4px;
   background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-  color: var(--text-secondary);
-  font-size: 0.85rem;
-  font-weight: 500;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-btn);
+  color: var(--text-primary);
+  font-size: 1.01rem;
+  font-weight: 700;
   cursor: pointer;
-  transition: all var(--transition-fast);
-  font-family: var(--font-primary);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  font-family: var(--font-display);
 }
 
 .companies-filter-btn:hover,
 .companies-filter-btn.active {
   background: var(--accent-primary);
-  color: white;
-  border-color: var(--accent-primary);
+  color: #FFFFFF;
+  border-color: #000000;
+  transform: translate(2px, 2px);
+  box-shadow: none;
 }
 
 .companies-grid {
@@ -47,36 +50,42 @@
 
 .company-card {
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  padding: 28px;
+  border-radius: 0px;
+  padding: 26px 20px;
   text-align: center;
-  border: 1px solid var(--border-color);
-  transition: all var(--transition-normal);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
   cursor: default;
 }
 
 .company-card:hover {
-  transform: translateY(-4px);
+  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-lg);
-  border-color: var(--accent-primary);
 }
 
 .company-logo {
-  font-size: 2.5rem;
+  font-size: 2.3rem;
   margin-bottom: 12px;
 }
 
 .company-name {
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1rem;
+  font-weight: 800;
+  font-size: 1.02rem;
   color: var(--text-primary);
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .company-type {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--accent-secondary);
+  border: 1px solid #000000;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #141210;
 }
 
 @media (max-width: 1024px) {

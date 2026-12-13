@@ -138,19 +138,20 @@ function ResumeAnalyzer({ career }) {
 
             {/* Live Third-Party GitHub REST API Card */}
             <div style={{
-              background: 'var(--bg-tertiary)',
-              border: '1px solid var(--border-color)',
-              borderRadius: 'var(--radius-md)',
+              background: 'var(--bg-ivory)',
+              border: '2px solid var(--border-color)',
+              borderRadius: '0px',
+              boxShadow: 'var(--shadow-btn)',
               padding: '16px',
-              marginBottom: '16px'
+              marginBottom: '18px'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
                 <span style={{ fontSize: '1.2rem' }}>🐙</span>
-                <span style={{ fontSize: '0.9rem', fontWeight: 600, color: 'var(--text-primary)' }}>
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-primary)' }}>
                   Integrate GitHub Portfolio (REST API)
                 </span>
               </div>
-              <p style={{ fontSize: '0.82rem', color: 'var(--text-secondary)', margin: '0 0 12px 0' }}>
+              <p style={{ fontSize: '1rem', color: 'var(--text-secondary)', margin: '0 0 12px 0' }}>
                 Fetch public repositories to auto-verify skills and boost your match rating.
               </p>
 
@@ -163,26 +164,28 @@ function ResumeAnalyzer({ career }) {
                   placeholder="e.g. torvalds, gaearon..."
                   style={{
                     flex: 1,
-                    padding: '8px 12px',
-                    borderRadius: 'var(--radius-sm)',
-                    border: '1px solid var(--border-color)',
+                    padding: '9px 12px',
+                    borderRadius: '4px',
+                    border: '2px solid var(--border-color)',
                     background: 'var(--bg-secondary)',
                     color: 'var(--text-primary)',
-                    fontSize: '0.88rem'
+                    fontSize: '1.04rem',
+                    outline: 'none'
                   }}
                 />
                 <button
                   type="button"
                   onClick={fetchGitHubProfile}
                   disabled={githubLoading || !githubUsername.trim()}
+                  className="bs-shadow-press"
                   style={{
-                    padding: '8px 16px',
-                    borderRadius: 'var(--radius-sm)',
-                    background: 'var(--accent-primary)',
-                    color: 'white',
-                    border: 'none',
-                    fontWeight: 600,
-                    fontSize: '0.85rem',
+                    padding: '9px 16px',
+                    borderRadius: '4px',
+                    background: 'var(--accent-secondary)',
+                    color: '#141210',
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 700,
+                    fontSize: '1.02rem',
                     cursor: githubLoading ? 'not-allowed' : 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -198,11 +201,12 @@ function ResumeAnalyzer({ career }) {
                 <div style={{
                   marginTop: '12px',
                   padding: '8px 12px',
-                  borderRadius: 'var(--radius-sm)',
-                  background: 'rgba(239, 68, 68, 0.1)',
-                  border: '1px solid rgba(239, 68, 68, 0.3)',
-                  color: '#EF4444',
-                  fontSize: '0.82rem',
+                  borderRadius: '0px',
+                  background: '#EFB8C3',
+                  border: '2px solid #000000',
+                  color: '#141210',
+                  fontSize: '0.98rem',
+                  fontWeight: 600,
                   display: 'flex',
                   justifyContent: 'space-between',
                   alignItems: 'center'
@@ -213,8 +217,8 @@ function ResumeAnalyzer({ career }) {
                     style={{
                       background: 'none',
                       border: 'none',
-                      color: '#EF4444',
-                      fontWeight: 700,
+                      color: '#141210',
+                      fontWeight: 800,
                       cursor: 'pointer',
                       textDecoration: 'underline'
                     }}
@@ -229,21 +233,21 @@ function ResumeAnalyzer({ career }) {
                 <div style={{
                   marginTop: '12px',
                   padding: '12px',
-                  borderRadius: 'var(--radius-sm)',
+                  borderRadius: '0px',
                   background: 'var(--bg-secondary)',
-                  border: '1px solid var(--border-color)'
+                  border: '2px solid var(--border-color)'
                 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                     <img
                       src={githubUser.avatar_url}
                       alt={githubUser.login}
-                      style={{ width: '40px', height: '40px', borderRadius: '50%' }}
+                      style={{ width: '40px', height: '40px', borderRadius: '50%', border: '2px solid #000' }}
                     />
                     <div>
-                      <div style={{ fontWeight: 600, color: 'var(--text-primary)', fontSize: '0.9rem' }}>
+                      <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--text-primary)', fontSize: '1.08rem' }}>
                         {githubUser.name || githubUser.login}
                       </div>
-                      <div style={{ fontSize: '0.78rem', color: 'var(--text-muted)' }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                         @{githubUser.login} • {githubUser.public_repos} Public Repositories
                       </div>
                     </div>
@@ -257,15 +261,15 @@ function ResumeAnalyzer({ career }) {
                           href={repo.html_url}
                           target="_blank"
                           rel="noreferrer"
+                          className="bs-shadow-press"
                           style={{
-                            fontSize: '0.75rem',
-                            background: 'var(--bg-tertiary)',
-                            color: 'var(--accent-primary)',
-                            padding: '3px 8px',
-                            borderRadius: 'var(--radius-sm)',
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: '0.88rem',
+                            background: 'var(--bg-ivory)',
+                            color: '#141210',
+                            padding: '4px 8px',
                             textDecoration: 'none',
-                            fontWeight: 500,
-                            border: '1px solid var(--border-color)'
+                            fontWeight: 700
                           }}
                         >
                           📦 {repo.name} {repo.language ? `(${repo.language})` : ''} {repo.stargazers_count > 0 ? `⭐${repo.stargazers_count}` : ''}

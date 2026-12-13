@@ -6,6 +6,24 @@
   color: var(--text-primary);
 }
 
+.app-container--preloading {
+  transform: translateY(40px);
+}
+
+.app-container--revealing {
+  transform: translateY(0);
+  transition: transform 0.9s cubic-bezier(0.83, 0, 0.17, 1);
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-container--preloading,
+  .app-container--revealing {
+    transform: none;
+    transition: none;
+  }
+}
+
 .app-main-content {
   flex: 1;
 }

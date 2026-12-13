@@ -20,32 +20,24 @@ function ResumePage() {
   };
 
   return (
-    <div className="resume-page" style={{ paddingTop: 'calc(var(--navbar-height) + 32px)', paddingBottom: '80px' }}>
+    <div className="resume-page neo-grid-bg" style={{ paddingTop: 'calc(var(--navbar-height) + 40px)', paddingBottom: '88px' }}>
       <div className="container">
-
         <div style={{ textAlign: 'center', marginBottom: '32px' }}>
-          <span style={{
-            fontSize: '0.85rem',
-            fontWeight: 600,
-            textTransform: 'uppercase',
-            letterSpacing: '1px',
-            color: 'var(--accent-primary)',
-            background: 'rgba(108, 99, 255, 0.1)',
-            padding: '6px 14px',
-            borderRadius: 'var(--radius-full)'
-          }}>
+          <span className="neo-eyebrow">
             Protected Feature
           </span>
           <h1 style={{
-            fontSize: 'clamp(2rem, 4vw, 3rem)',
-            fontWeight: 700,
-            marginTop: '16px',
-            marginBottom: '12px',
+            fontFamily: 'var(--font-display)',
+            fontSize: 'clamp(2.1rem, 4.2vw, 3.2rem)',
+            fontWeight: 800,
+            letterSpacing: '-0.025em',
+            marginTop: '18px',
+            marginBottom: '14px',
             color: 'var(--text-primary)'
           }}>
-            Targeted <span className="gradient-text">Resume Analyzer</span>
+            Targeted <span className="neo-highlight">Resume Analyzer</span>
           </h1>
-          <p style={{ fontSize: '1.1rem', color: 'var(--text-secondary)', maxWidth: '580px', margin: '0 auto 24px auto' }}>
+          <p style={{ fontSize: '1.22rem', color: 'var(--text-secondary)', maxWidth: '620px', margin: '0 auto 24px auto' }}>
             Benchmark your resume against required industry competencies, discover keyword gaps, and optimize your ATS score.
           </p>
 
@@ -54,25 +46,26 @@ function ResumePage() {
             alignItems: 'center',
             gap: '12px',
             background: 'var(--bg-secondary)',
-            border: '1px solid var(--border-color)',
+            border: '2px solid var(--border-color)',
             padding: '8px 16px',
-            borderRadius: 'var(--radius-full)',
-            boxShadow: 'var(--shadow-sm)'
+            borderRadius: '4px',
+            boxShadow: 'var(--shadow-md)'
           }}>
-            <span style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', fontWeight: 500 }}>
+            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.94rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
               Target Career Benchmark:
             </span>
             <select
               value={selectedCareerId}
               onChange={handleCareerChange}
               style={{
-                background: 'var(--bg-tertiary)',
-                color: 'var(--text-primary)',
-                border: '1px solid var(--border-color)',
-                borderRadius: 'var(--radius-sm)',
+                background: 'var(--accent-secondary)',
+                color: '#141210',
+                border: '2px solid #000000',
+                borderRadius: '0px',
                 padding: '6px 12px',
-                fontSize: '0.9rem',
-                fontWeight: 600,
+                fontFamily: 'var(--font-display)',
+                fontSize: '1.06rem',
+                fontWeight: 700,
                 outline: 'none',
                 cursor: 'pointer'
               }}

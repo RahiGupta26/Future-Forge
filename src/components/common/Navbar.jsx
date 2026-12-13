@@ -4,6 +4,7 @@ import { useSelector, useDispatch } from 'react-redux';
 import { selectBookmarks, selectBookmarksCount, removeBookmark } from '../../store/slices/bookmarksSlice';
 import { useAuth } from '../../context/AuthContext';
 import ThemeToggle from './ThemeToggle';
+import { HeartIcon, LogOutDoorIcon, TrashIcon, ZapIcon, getInitials } from './NeoIcons';
 import '../../styles/Navbar.css';
 
 function Navbar() {
@@ -38,7 +39,9 @@ function Navbar() {
         <div className="navbar-container">
           {/* Logo link to Home */}
           <Link to="/" className="navbar-logo" onClick={closeMobile}>
-            <span className="navbar-logo-icon">⚡</span>
+            <span className="navbar-logo-icon">
+              <ZapIcon size={18} />
+            </span>
             <span className="navbar-logo-text">Future Forge</span>
           </Link>
 
@@ -80,7 +83,7 @@ function Navbar() {
                 title="Saved Careers (Redux)"
                 aria-label="View saved careers"
               >
-                ❤️
+                <HeartIcon size={18} filled={bookmarksCount > 0} />
                 {bookmarksCount > 0 && (
                   <span className="bookmark-badge">{bookmarksCount}</span>
                 )}
@@ -99,7 +102,7 @@ function Navbar() {
                     </button>
                   </div>
                   {bookmarks.length === 0 ? (
-                    <p className="bookmarks-empty">No careers bookmarked yet. Click the ❤️ on any career card to save it!</p>
+                    <p className="bookmarks-empty">No careers bookmarked yet. Click the heart icon on any career card to save it!</p>
                   ) : (
                     <ul className="bookmarks-list">
                       {bookmarks.map((c) => (
@@ -116,8 +119,9 @@ function Navbar() {
                             className="remove-bookmark-btn"
                             onClick={() => dispatch(removeBookmark(c.id))}
                             title="Remove"
+                            aria-label={`Remove ${c.title}`}
                           >
-                            🗑️
+                            <TrashIcon size={15} />
                           </button>
                         </li>
                       ))}
@@ -132,14 +136,15 @@ function Navbar() {
             {/* Authentication State */}
             {isAuthenticated ? (
               <div className="navbar-user">
-                <span className="navbar-user-avatar">{user.avatar || '👤'}</span>
+                <span className="navbar-user-avatar">{getInitials(user.name)}</span>
                 <span className="navbar-user-name">{user.name}</span>
                 <button
                   className="navbar-logout-btn"
                   onClick={handleLogout}
                   title="Sign Out"
+                  aria-label="Sign Out"
                 >
-                  🚪
+                  <LogOutDoorIcon size={17} />
                 </button>
               </div>
             ) : (
@@ -186,8 +191,9 @@ function Navbar() {
           {isAuthenticated ? (
             <div className="mobile-user-row">
               <span>{user.name} ({user.email})</span>
-              <button className="navbar-logout-btn" onClick={handleLogout}>
-                Log Out 🚪
+              <button className="navbar-logout-btn" onClick={handleLogout} aria-label="Log Out">
+                <span>Log Out</span>
+                <LogOutDoorIcon size={16} />
               </button>
             </div>
           ) : (

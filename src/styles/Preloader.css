@@ -1,0 +1,181 @@
+.ff-preloader {
+  --ff-preloader-cream: #edeee5;
+  --ff-preloader-ink: #000000;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  overflow: hidden;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  pointer-events: all;
+  user-select: none;
+}
+
+.ff-preloader-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--ff-preloader-cream);
+  transition: opacity 0.15s ease;
+}
+
+.ff-preloader-backdrop.is-hidden {
+  opacity: 0;
+}
+
+/* Curved dome curtain sweeping up from bottom to top */
+.ff-preloader-curtain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateY(calc(100% + 140px));
+  transition: transform 0.9s cubic-bezier(0.83, 0, 0.17, 1);
+  will-change: transform;
+}
+
+.ff-preloader-curtain::before {
+  content: '';
+  position: absolute;
+  inset: -52px -50%;
+  background: var(--ff-preloader-ink);
+  border-radius: 50% / 299px;
+}
+
+.ff-preloader-curtain.is-covering {
+  transform: translateY(0);
+}
+
+.ff-preloader-curtain.is-clearing {
+  transform: translateY(calc(-100% - 140px));
+}
+
+/*
+ * Keep no z-index, transform, or overflow on mix-blend-mode: difference wrappers
+ * so foreground #edeee5 cream text inverts to #000000 over cream and #edeee5 over the #000000 dome.
+ */
+.ff-preloader-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+  padding: 0 24px;
+  mix-blend-mode: difference;
+  color: var(--ff-preloader-cream);
+  pointer-events: none;
+}
+
+.ff-preloader-clip {
+  position: relative;
+  clip-path: inset(0 -9999px 0 -9999px);
+}
+
+.ff-preloader-reveal {
+  will-change: transform;
+}
+
+.ff-preloader-brand-reveal {
+  transform: translateY(135%);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ff-preloader-brand-reveal.is-in {
+  transform: translateY(0);
+}
+
+.ff-preloader-brand-reveal.is-out {
+  transform: translateY(-135%);
+  transition: transform 0.6s cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.ff-preloader-brand {
+  font-family: var(--font-display, 'Space Grotesk', 'Geist', sans-serif);
+  font-size: clamp(42px, 6.5vw, 84px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: currentColor;
+}
+
+.ff-preloader-sub-reveal {
+  position: relative;
+  transform: translateY(145%);
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ff-preloader-sub-reveal.is-in {
+  transform: translateY(0);
+}
+
+.ff-preloader-sub-reveal.is-out {
+  transform: translateY(-145%);
+  transition: transform 0.55s cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.ff-preloader-sub,
+.ff-preloader-glitch-band {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.8vw, 36px);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  color: currentColor;
+}
+
+.ff-preloader-sub {
+  min-width: 16ch;
+}
+
+.ff-preloader-glitch-band {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.ff-preloader-counter-blend {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: clamp(28px, 5vh, 48px);
+  display: flex;
+  justify-content: center;
+  mix-blend-mode: difference;
+  color: var(--ff-preloader-cream);
+  pointer-events: none;
+}
+
+.ff-preloader-counter-reveal {
+  transform: translateY(140%);
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.ff-preloader-counter-reveal.is-in {
+  transform: translateY(0);
+}
+
+.ff-preloader-counter-reveal.is-out {
+  transform: translateY(-140%);
+  transition: transform 0.55s cubic-bezier(0.83, 0, 0.17, 1);
+}
+
+.ff-preloader-counter {
+  font-family: var(--font-mono, 'Geist Mono', monospace);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  font-variant-numeric: tabular-nums;
+  color: currentColor;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-preloader {
+    display: none;
+  }
+}

@@ -1,10 +1,10 @@
-/* resume */
+/* Neoflux Resume Analyzer */
 .resume-analyzer {
-  padding: 80px 0;
+  padding: 24px 0 60px;
 }
 
 .resume-analyzer-container {
-  max-width: 900px;
+  max-width: 980px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -12,207 +12,80 @@
 .resume-content {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 32px;
+  gap: 28px;
 }
 
-.resume-input-section {
+.resume-input-section,
+.resume-results {
   background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
+  border-radius: 0px;
   padding: 28px;
-  border: 1px solid var(--border-color);
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-lg);
 }
 
-.resume-input-title {
+.resume-input-title,
+.resume-results-title {
   font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.1rem;
+  font-weight: 800;
+  font-size: 1.15rem;
   color: var(--text-primary);
-  margin-bottom: 16px;
+  margin-bottom: 18px;
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-.resume-github-card {
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-md);
-  padding: 16px;
-  margin-bottom: 16px;
-}
-
-.resume-github-header {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.resume-github-icon {
-  font-size: 1.2rem;
-}
-
-.resume-github-title {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.resume-github-description {
-  font-size: 0.82rem;
-  color: var(--text-secondary);
-  margin: 0 0 12px 0;
-}
-
-.resume-github-input-row {
-  display: flex;
-  gap: 8px;
-}
-
-.resume-github-input {
-  flex: 1;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-color);
-  background: var(--bg-secondary);
-  color: var(--text-primary);
-  font-size: 0.88rem;
-}
-
-.resume-github-input:focus {
-  outline: none;
-  border-color: var(--accent-primary);
-}
-
-.resume-github-button {
-  padding: 8px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--accent-primary);
-  color: white;
-  border: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.resume-github-button:disabled {
-  cursor: not-allowed;
-  opacity: 0.7;
-}
-
-.resume-error-message {
-  margin-top: 12px;
-  padding: 8px 12px;
-  border-radius: var(--radius-sm);
-  background: rgba(239, 68, 68, 0.1);
-  border: 1px solid rgba(239, 68, 68, 0.3);
-  color: #ef4444;
-  font-size: 0.82rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.resume-retry-button {
-  background: none;
-  border: none;
-  color: #ef4444;
-  font-weight: 700;
-  cursor: pointer;
-  text-decoration: underline;
-}
-
-.resume-profile-card {
-  margin-top: 12px;
-  padding: 12px;
-  border-radius: var(--radius-sm);
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-color);
-}
-
-.resume-profile-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.resume-profile-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-
-.resume-profile-name {
-  font-weight: 600;
-  color: var(--text-primary);
-  font-size: 0.9rem;
-}
-
-.resume-profile-meta {
-  font-size: 0.78rem;
-  color: var(--text-muted);
-}
-
-.resume-repo-list {
-  margin-top: 10px;
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.resume-repo-link {
-  font-size: 0.75rem;
-  background: var(--bg-tertiary);
-  color: var(--accent-primary);
-  padding: 3px 8px;
-  border-radius: var(--radius-sm);
-  text-decoration: none;
-  font-weight: 500;
-  border: 1px solid var(--border-color);
 }
 
 .resume-textarea {
   width: 100%;
-  min-height: 250px;
+  min-height: 240px;
   padding: 16px;
   border: 2px solid var(--border-color);
-  border-radius: var(--radius-md);
-  background: var(--bg-primary);
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  background: var(--bg-ivory);
   color: var(--text-primary);
   font-family: var(--font-primary);
-  font-size: 0.9rem;
+  font-size: 1.08rem;
   line-height: 1.6;
   resize: vertical;
-  transition: border-color var(--transition-fast);
+  transition: box-shadow 0.15s ease;
 }
 
 .resume-textarea:focus {
   outline: none;
-  border-color: var(--accent-primary);
+  box-shadow: var(--shadow-xs);
 }
 
 .resume-textarea::placeholder {
-  color: var(--text-muted);
+  color: var(--text-secondary);
+  opacity: 0.7;
 }
 
 .resume-analyze-btn {
   width: 100%;
   padding: 14px;
-  background: var(--accent-gradient);
-  color: white;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 1rem;
-  margin-top: 16px;
-  transition: all var(--transition-normal);
+  background: var(--accent-primary);
+  color: #FFFFFF;
+  border: 2px solid #000000;
+  border-radius: 4px;
+  box-shadow: var(--shadow-md);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-top: 18px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.resume-analyze-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+.resume-analyze-btn:hover:not(:disabled) {
+  background: var(--accent-primary-hover);
+  transform: translateY(4px);
+  box-shadow: var(--shadow-btn);
+}
+
+.resume-analyze-btn:active:not(:disabled) {
+  transform: translate(4px, 8px);
+  box-shadow: none;
 }
 
 .resume-analyze-btn:disabled {
@@ -221,28 +94,13 @@
   transform: none;
 }
 
-.resume-results {
-  background: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  border: 1px solid var(--border-color);
-}
-
-.resume-results-title {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.1rem;
-  color: var(--text-primary);
-  margin-bottom: 24px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .resume-score-circle {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
+  width: 132px;
+  height: 132px;
+  border-radius: 0px;
+  border: 4px solid var(--border-color);
+  box-shadow: 5px 5px 0 0 #000000;
+  background: var(--bg-ivory);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -251,35 +109,30 @@
   position: relative;
 }
 
-.resume-score-circle::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  border-radius: 50%;
-  border: 6px solid var(--border-color);
-}
-
 .resume-score-value {
   font-family: var(--font-display);
-  font-size: 2rem;
+  font-size: 2.1rem;
   font-weight: 800;
 }
 
 .resume-score-label {
-  font-size: 0.8rem;
-  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
 }
 
 .resume-matched-skills {
   margin-bottom: 20px;
 }
 
-.resume-matched-title {
-  font-weight: 600;
-  font-size: 0.95rem;
+.resume-matched-title,
+.resume-suggestions-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.96rem;
   color: var(--text-primary);
   margin-bottom: 12px;
 }
@@ -291,55 +144,52 @@
 }
 
 .resume-skill-tag {
-  padding: 4px 12px;
-  border-radius: var(--radius-full);
-  font-size: 0.8rem;
-  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 0px;
+  border: 2px solid #000000;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 700;
 }
 
 .resume-skill-tag.matched {
-  background: rgba(16, 185, 129, 0.1);
-  color: #10b981;
+  background: #EBB956;
+  color: #141210;
 }
 
 .resume-skill-tag.missing {
-  background: rgba(239, 68, 68, 0.1);
-  color: #ef4444;
+  background: #EFB8C3;
+  color: #141210;
 }
 
 .resume-suggestions {
   margin-top: 20px;
-}
-
-.resume-suggestions-title {
-  font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--text-primary);
-  margin-bottom: 12px;
+  padding-top: 16px;
+  border-top: 2px solid var(--border-color);
 }
 
 .resume-suggestion {
   display: flex;
   gap: 8px;
   align-items: flex-start;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 
 .resume-suggestion-icon {
-  color: #f59e0b;
+  color: var(--accent-primary);
   flex-shrink: 0;
 }
 
 .resume-suggestion-text {
-  font-size: 0.85rem;
+  font-size: 1.04rem;
   color: var(--text-secondary);
   line-height: 1.5;
 }
 
 .resume-placeholder {
   text-align: center;
-  padding: 40px 20px;
-  color: var(--text-muted);
+  padding: 48px 20px;
+  color: var(--text-secondary);
 }
 
 .resume-placeholder-icon {
@@ -348,7 +198,8 @@
 }
 
 .resume-placeholder-text {
-  font-size: 0.95rem;
+  font-size: 1.12rem;
+  line-height: 1.6;
 }
 
 @media (max-width: 768px) {

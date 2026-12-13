@@ -1,12 +1,19 @@
+/* Neoflux Features Bento Section + Brutstack 3-Layer Peel Hover + Neoflux Company Marquee */
 .features {
-    padding: 80px 0;
-    background: var(--bg-tertiary);
+    padding: 88px 0 72px;
+    background: var(--bg-primary);
+    overflow-x: hidden;
+}
+
+.features .features-header {
+    text-align: center;
+    margin-bottom: 64px;
 }
 
 .features-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 28px;
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 0 24px;
@@ -14,74 +21,147 @@
 
 .feature-card {
     background: var(--bg-secondary);
-    border-radius: var(--radius-lg);
-    padding: 40px 32px;
-    text-align: center;
-    border: 1px solid var(--border-color);
-    transition: all var(--transition-normal);
+    border-radius: 0px;
+    padding: 32px 28px;
+    text-align: left;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-lg);
     position: relative;
-    overflow: hidden;
+    height: 100%;
+    transition: transform var(--transition-normal), box-shadow var(--transition-normal);
 }
 
-.feature-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 4px;
-    background: var(--accent-gradient);
-    transform: scaleX(0);
-    transition: transform var(--transition-normal);
-}
-
-.feature-card:hover::before {
-    transform: scaleX(1);
-}
-
-.feature-card:hover {
-    transform: translateY(-8px);
-    box-shadow: var(--shadow-xl);
+.feature-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
 }
 
 .feature-icon {
-    width: 72px;
-    height: 72px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 2rem;
-    background: var(--bg-tertiary);
-    border-radius: var(--radius-md);
-    margin: 0 auto 24px;
-    transition: all var(--transition-normal);
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--accent-secondary);
+    color: #141210;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0 0 #000000;
+    border-radius: 0px;
+    transition: transform var(--transition-normal), background-color var(--transition-normal), color var(--transition-normal);
 }
 
-.feature-card:hover .feature-icon {
-    background: var(--accent-gradient);
-    transform: scale(1.1) rotate(5deg);
+.bs-peel-wrapper:hover .feature-icon {
+    background: var(--accent-primary);
+    color: #FFFFFF;
+    transform: rotate(-4deg) scale(1.06);
+}
+
+.feature-index-badge {
+    font-family: var(--font-mono);
+    font-size: 0.94rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    background: #141210;
+    color: #EBB956;
+    border: 2px solid #000000;
+    letter-spacing: 0.1em;
 }
 
 .feature-title {
     font-family: var(--font-display);
     font-size: 1.35rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--text-primary);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    letter-spacing: -0.015em;
 }
 
 .feature-description {
-    font-size: 0.95rem;
+    font-size: 1.12rem;
     color: var(--text-secondary);
-    line-height: 1.7;
+    line-height: 1.65;
+}
+
+/* Neoflux Infinite Auto-Scrolling Hiring Companies Marquee */
+.companies-marquee-section {
+    margin-top: 64px;
+    padding-top: 48px;
+    border-top: 2px solid var(--border-light);
+    overflow: hidden;
+}
+
+.companies-marquee-eyebrow {
+    margin-bottom: 28px;
+    padding: 0 24px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+}
+
+.companies-marquee-mask {
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.neoflux-marquee {
+    display: flex;
+    width: max-content;
+    gap: 16px;
+    padding-right: 16px;
+    padding-bottom: 6px;
+    animation: neoflux-marquee 34s linear infinite;
+}
+
+.company-marquee-card {
+    width: 176px;
+    height: 64px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 20px;
+    background: #FFFFFF;
+    border: 2px solid #000000;
+    box-shadow: 3px 3px 0 0 #000000;
+}
+
+@keyframes neoflux-marquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .neoflux-marquee {
+        animation: none;
+    }
 }
 
 @media (max-width: 768px) {
+    .features {
+        padding: 56px 0;
+    }
     .features-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 22px;
+        padding: 0 16px;
     }
     .feature-card {
-        padding: 32px 24px;
+        padding: 26px 22px;
+    }
+    .companies-marquee-section {
+        margin-top: 48px;
+        padding-top: 36px;
     }
 }

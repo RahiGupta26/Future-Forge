@@ -50,9 +50,9 @@ function SimulatorDashboard({ career }) {
     <div className="simulator-dashboard">
       <div className="simulator-header">
         <div className="simulator-career-icon">{career.icon}</div>
-        <h1 className="simulator-career-title" style={{ color: career.color }}>
+        <h2 className="simulator-career-title">
           {career.title}
-        </h1>
+        </h2>
         <p className="simulator-career-tagline">{career.tagline}</p>
       </div>
 
