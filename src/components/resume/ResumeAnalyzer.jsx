@@ -7,14 +7,12 @@ function ResumeAnalyzer({ career }) {
   const [analysis, setAnalysis] = useState(null);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
-  // GitHub REST API Integration State
   const [githubUsername, setGithubUsername] = useState('');
   const [githubUser, setGithubUser] = useState(null);
   const [githubRepos, setGithubRepos] = useState([]);
   const [githubLoading, setGithubLoading] = useState(false);
   const [githubError, setGithubError] = useState(null);
 
-  // Resume keyword analysis
   const analyzeResume = () => {
     if (!resumeText.trim()) return;
     setIsAnalyzing(true);
@@ -36,7 +34,6 @@ function ResumeAnalyzer({ career }) {
         }
       });
 
-      // Bonus points if GitHub repos matched any skills
       let bonus = 0;
       if (githubRepos.length > 0) {
         const repoLanguages = githubRepos
@@ -84,7 +81,6 @@ function ResumeAnalyzer({ career }) {
     setGithubError(null);
 
     try {
-      // 1. Fetch user profile
       const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(trimmed)}`);
       if (!userRes.ok) {
         if (userRes.status === 404) {
@@ -97,7 +93,6 @@ function ResumeAnalyzer({ career }) {
       }
       const userData = await userRes.json();
 
-      // 2. Fetch user repositories
       const reposRes = await fetch(`https://api.github.com/users/${encodeURIComponent(trimmed)}/repos?sort=updated&per_page=6`);
       let reposData = [];
       if (reposRes.ok) {
@@ -107,7 +102,6 @@ function ResumeAnalyzer({ career }) {
       setGithubUser(userData);
       setGithubRepos(reposData);
 
-      // Auto-append GitHub summary into resume text if empty or short
       if (!resumeText.includes('github.com')) {
         const repoSummary = reposData.map(r => r.name + (r.language ? ` (${r.language})` : '')).join(', ');
         setResumeText(prev =>
