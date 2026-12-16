@@ -2,6 +2,8 @@ import { useState } from 'react';
 import AnimatedCounter from '../common/AnimatedCounter';
 import '../../styles/ResumeAnalyzer.css';
 
+const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN || '';
+
 function ResumeAnalyzer({ career }) {
   const [resumeText, setResumeText] = useState('');
   const [analysis, setAnalysis] = useState(null);
@@ -75,25 +77,46 @@ function ResumeAnalyzer({ career }) {
   // Consuming GitHub REST API with fetch, loading, error, and retry
   const fetchGitHubProfile = async () => {
     const trimmed = githubUsername.trim();
-    if (!trimmed) return;
+    if (!trimmed) {
+      setGithubError('Please enter a GitHub username.');
+      return;
+    }
 
     setGithubLoading(true);
     setGithubError(null);
+    setGithubUser(null);
+    setGithubRepos([]);
+
+    const headers = {
+      Accept: 'application/vnd.github+json',
+      ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
+    };
 
     try {
-      const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(trimmed)}`);
+      const userRes = await fetch(`https://api.github.com/users/${encodeURIComponent(trimmed)}`, {
+        headers,
+      });
       if (!userRes.ok) {
         if (userRes.status === 404) {
           throw new Error(`GitHub user "${trimmed}" not found.`);
+        } else if (userRes.status === 401) {
+          throw new Error('GitHub token is invalid or expired. Check VITE_GITHUB_TOKEN in .env.');
         } else if (userRes.status === 403) {
-          throw new Error('GitHub API rate limit reached. Please try again later.');
+          throw new Error(
+            GITHUB_TOKEN
+              ? 'GitHub API rate limit reached. Please try again later.'
+              : 'GitHub API rate limit reached. Add VITE_GITHUB_TOKEN to .env or try again later.'
+          );
         } else {
           throw new Error(`Failed to load GitHub profile (${userRes.status}).`);
         }
       }
       const userData = await userRes.json();
 
-      const reposRes = await fetch(`https://api.github.com/users/${encodeURIComponent(trimmed)}/repos?sort=updated&per_page=6`);
+      const reposRes = await fetch(
+        `https://api.github.com/users/${encodeURIComponent(trimmed)}/repos?sort=updated&per_page=6`,
+        { headers }
+      );
       let reposData = [];
       if (reposRes.ok) {
         reposData = await reposRes.json();
@@ -203,7 +226,8 @@ function ResumeAnalyzer({ career }) {
                   fontWeight: 600,
                   display: 'flex',
                   justifyContent: 'space-between',
-                  alignItems: 'center'
+                  alignItems: 'center',
+                  gap: '12px'
                 }}>
                   <span>{githubError}</span>
                   <button
@@ -235,17 +259,47 @@ function ResumeAnalyzer({ career }) {
                     <img
                       src={githubUser.avatar_url}
                       alt={githubUser.login}
-                      style={{ width: '40px', height: '40px', borderRadius: '50%', border: '2px solid #000' }}
+                      style={{ width: '44px', height: '44px', borderRadius: '50%', border: '2px solid #000' }}
                     />
-                    <div>
+                    <div style={{ flex: 1 }}>
                       <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, color: 'var(--text-primary)', fontSize: '1.08rem' }}>
                         {githubUser.name || githubUser.login}
                       </div>
                       <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
                         @{githubUser.login} • {githubUser.public_repos} Public Repositories
                       </div>
+                      {(githubUser.followers !== undefined || githubUser.following !== undefined) && (
+                        <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.84rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                          {githubUser.followers ?? 0} Followers • {githubUser.following ?? 0} Following
+                        </div>
+                      )}
                     </div>
+                    {githubUser.html_url && (
+                      <a
+                        href={githubUser.html_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="bs-shadow-press"
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: '0.82rem',
+                          background: 'var(--accent-secondary)',
+                          color: '#141210',
+                          padding: '4px 10px',
+                          textDecoration: 'none',
+                          fontWeight: 700
+                        }}
+                      >
+                        Profile ↗
+                      </a>
+                    )}
                   </div>
+
+                  {githubUser.bio && (
+                    <p style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', margin: '8px 0 0 0' }}>
+                      {githubUser.bio}
+                    </p>
+                  )}
 
                   {githubRepos.length > 0 && (
                     <div style={{ marginTop: '10px', display: 'flex', gap: '6px', flexWrap: 'wrap' }}>
