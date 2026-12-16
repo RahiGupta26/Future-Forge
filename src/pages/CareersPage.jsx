@@ -1,12 +1,16 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef } from 'react';
 import { careerData } from '../data/careerData';
 import CareerCard from '../components/careers/CareerCard';
 import { SearchIcon } from '../components/common/NeoIcons';
 import '../styles/CareerSelection.css';
 
+const CAREERS_PER_PAGE = 6;
+
 function CareersPage() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
+  const [currentPage, setCurrentPage] = useState(1);
+  const resultsTopRef = useRef(null);
 
   const categories = ['All', 'Development', 'Data & AI', 'Cloud & Security', 'Design', 'Creative'];
 
@@ -52,10 +56,46 @@ function CareersPage() {
     });
   }, [searchTerm, selectedCategory]);
 
+  const totalPages = Math.max(1, Math.ceil(filteredCareers.length / CAREERS_PER_PAGE));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIndex = (safePage - 1) * CAREERS_PER_PAGE;
+  const paginatedCareers = filteredCareers.slice(startIndex, startIndex + CAREERS_PER_PAGE);
+  const rangeStart = filteredCareers.length === 0 ? 0 : startIndex + 1;
+  const rangeEnd = Math.min(startIndex + CAREERS_PER_PAGE, filteredCareers.length);
+
+  const handleSearchChange = (value) => {
+    setSearchTerm(value);
+    setCurrentPage(1);
+  };
+
+  const handleCategorySelect = (cat) => {
+    setSelectedCategory(cat);
+    setCurrentPage(1);
+  };
+
+  const handleResetFilters = () => {
+    setSearchTerm('');
+    setSelectedCategory('All');
+    setCurrentPage(1);
+  };
+
+  const handlePageChange = (page) => {
+    const clampedPage = Math.min(Math.max(page, 1), totalPages);
+    setCurrentPage(clampedPage);
+    if (resultsTopRef.current) {
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const top = resultsTopRef.current.getBoundingClientRect().top + window.scrollY - 96;
+      window.scrollTo({
+        top: Math.max(0, top),
+        behavior: prefersReducedMotion ? 'auto' : 'smooth'
+      });
+    }
+  };
+
   return (
     <div className="careers-page neo-grid-bg" style={{ paddingTop: 'calc(var(--navbar-height) + 40px)', paddingBottom: '88px', minHeight: '85vh' }}>
       <div className="container">
-        {/* Header */}
+        
         <div style={{ textAlign: 'center', marginBottom: '40px' }}>
           <span className="neo-eyebrow">
             Explore Career Tracks
@@ -76,7 +116,6 @@ function CareersPage() {
           </p>
         </div>
 
-        {/* Search and Filter Controls */}
         <div style={{
           display: 'flex',
           flexDirection: 'column',
@@ -84,7 +123,6 @@ function CareersPage() {
           alignItems: 'center',
           marginBottom: '40px'
         }}>
-          {/* Search Bar */}
           <div style={{ position: 'relative', width: '100%', maxWidth: '540px' }}>
             <span style={{
               position: 'absolute',
@@ -99,7 +137,7 @@ function CareersPage() {
             <input
               type="text"
               value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               placeholder="Search by career title, role, or skill (e.g. React, Python)..."
               style={{
                 width: '100%',
@@ -118,7 +156,7 @@ function CareersPage() {
             {searchTerm && (
               <button
                 type="button"
-                onClick={() => setSearchTerm('')}
+                onClick={() => handleSearchChange('')}
                 style={{
                   position: 'absolute',
                   right: '14px',
@@ -137,13 +175,12 @@ function CareersPage() {
             )}
           </div>
 
-          {/* Filter Chips */}
           <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', justifyContent: 'center' }}>
             {categories.map((cat) => (
               <button
                 key={cat}
                 type="button"
-                onClick={() => setSelectedCategory(cat)}
+                onClick={() => handleCategorySelect(cat)}
                 className="bs-shadow-press"
                 style={{
                   padding: '8px 18px',
@@ -163,19 +200,28 @@ function CareersPage() {
         </div>
 
         {/* Results Count */}
-        <div style={{
-          marginBottom: '24px',
-          color: 'var(--text-secondary)',
-          fontFamily: 'var(--font-mono)',
-          fontSize: '0.98rem',
-          fontWeight: 700,
-          textTransform: 'uppercase',
-          letterSpacing: '0.08em'
-        }}>
-          Showing <strong>{filteredCareers.length}</strong> of {careerData.length} careers
+        <div
+          ref={resultsTopRef}
+          style={{
+            marginBottom: '24px',
+            color: 'var(--text-secondary)',
+            fontFamily: 'var(--font-mono)',
+            fontSize: '0.98rem',
+            fontWeight: 700,
+            textTransform: 'uppercase',
+            letterSpacing: '0.08em'
+          }}
+        >
+          {filteredCareers.length === 0 ? (
+            <>Showing <strong>0</strong> of {careerData.length} careers</>
+          ) : (
+            <>
+              Showing <strong>{rangeStart}–{rangeEnd}</strong> of <strong>{filteredCareers.length}</strong> careers
+              {totalPages > 1 && <> &middot; Page {safePage} of {totalPages}</>}
+            </>
+          )}
         </div>
 
-        {/* Careers Grid */}
         {filteredCareers.length === 0 ? (
           <div style={{
             textAlign: 'center',
@@ -189,7 +235,7 @@ function CareersPage() {
             <h3 style={{ fontFamily: 'var(--font-display)', fontWeight: 800, marginTop: '12px', color: 'var(--text-primary)' }}>No careers matched your search</h3>
             <p style={{ color: 'var(--text-secondary)', marginTop: '6px' }}>Try searching for a different skill or clear your filters.</p>
             <button
-              onClick={() => { setSearchTerm(''); setSelectedCategory('All'); }}
+              onClick={handleResetFilters}
               className="bs-shadow-drop"
               style={{
                 marginTop: '18px',
@@ -204,14 +250,57 @@ function CareersPage() {
             </button>
           </div>
         ) : (
-          <div className="career-grid" style={{ padding: 0 }}>
-            {filteredCareers.map((career) => (
-              <CareerCard
-                key={career.id}
-                career={career}
-              />
-            ))}
-          </div>
+          <>
+            <div className="career-grid" style={{ padding: 0 }}>
+              {paginatedCareers.map((career) => (
+                <CareerCard
+                  key={career.id}
+                  career={career}
+                />
+              ))}
+            </div>
+
+            {totalPages > 1 && (
+              <nav className="careers-pagination" aria-label="Career pages">
+                <button
+                  type="button"
+                  className="careers-page-btn"
+                  onClick={() => handlePageChange(safePage - 1)}
+                  disabled={safePage === 1}
+                  aria-label="Previous careers page"
+                >
+                  &larr; Prev
+                </button>
+
+                {Array.from({ length: totalPages }, (_, idx) => {
+                  const pageNumber = idx + 1;
+                  const isActive = pageNumber === safePage;
+                  return (
+                    <button
+                      key={pageNumber}
+                      type="button"
+                      className={`careers-page-btn ${isActive ? 'is-active' : ''}`}
+                      onClick={() => handlePageChange(pageNumber)}
+                      aria-current={isActive ? 'page' : undefined}
+                      aria-label={`Page ${pageNumber}`}
+                    >
+                      {pageNumber}
+                    </button>
+                  );
+                })}
+
+                <button
+                  type="button"
+                  className="careers-page-btn"
+                  onClick={() => handlePageChange(safePage + 1)}
+                  disabled={safePage === totalPages}
+                  aria-label="Next careers page"
+                >
+                  Next &rarr;
+                </button>
+              </nav>
+            )}
+          </>
         )}
       </div>
     </div>
