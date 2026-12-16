@@ -1,4 +1,4 @@
-/* Neoflux Hero */
+
 .hero {
   min-height: calc(100vh - 10px);
   display: flex;
@@ -39,7 +39,7 @@ body.dark-theme .hero-bg {
 .hero-crossed-marquees {
   position: absolute;
   left: 50%;
-  top: 50%;
+  top: 35%;
   width: 120vw;
   height: 46px;
   transform: translate(-50%, -50%);
@@ -134,9 +134,9 @@ body.dark-theme .hero-marquee-strip {
 
 .hero-marquee-text {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 0.92rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -188,10 +188,10 @@ body.dark-theme .hero-marquee-strip {
   border-radius: 4px;
   box-shadow: var(--shadow-btn);
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: var(--text-primary);
   margin-bottom: 28px;
   animation: neoEnter 0.7s ease 0.08s backwards;
@@ -253,9 +253,9 @@ body.dark-theme .hero-marquee-strip {
 .hero-description {
   position: relative;
   z-index: 2;
-  font-size: 1.32rem;
+  font-size: 1.15rem;
   color: var(--text-secondary);
-  max-width: 680px;
+  max-width: 640px;
   margin: 0 auto 36px;
   line-height: 1.65;
   animation: neoEnter 0.7s ease 0.2s backwards;
@@ -286,7 +286,7 @@ body.dark-theme .hero-marquee-strip {
   box-shadow: var(--shadow-md);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.17rem;
+  font-size: 1.02rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -315,7 +315,7 @@ body.dark-theme .hero-marquee-strip {
   box-shadow: var(--shadow-md);
   font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.17rem;
+  font-size: 1.02rem;
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -365,10 +365,10 @@ body.dark-theme .hero-marquee-strip {
 
 .hero-stat-label {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.75rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   color: rgba(247, 240, 212, 0.78);
   margin-top: 4px;
 }
@@ -407,7 +407,7 @@ body.dark-theme .hero-stat-label {
   }
 
   .hero-description {
-    font-size: 1.18rem;
+    font-size: 1.02rem;
   }
 
   .hero-cta-group {

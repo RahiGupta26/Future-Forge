@@ -1,21 +1,34 @@
-import { useState } from 'react';
+import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { careerData } from '../data/careerData';
 import AIMentor from '../components/mentor/AIMentor';
+import NeoSelect from '../components/common/NeoSelect';
 
 function MentorPage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const careerParam = searchParams.get('career');
 
-  const [selectedCareerId, setSelectedCareerId] = useState(careerParam || 'general');
+  const selectedCareerId =
+    careerParam && careerData.some((c) => c.id === careerParam) ? careerParam : 'general';
 
-  const currentCareer = selectedCareerId === 'general'
-    ? null
-    : careerData.find(c => c.id === selectedCareerId) || null;
+  const currentCareer =
+    selectedCareerId === 'general'
+      ? null
+      : careerData.find((c) => c.id === selectedCareerId) || null;
 
-  const handleCareerChange = (e) => {
-    const newId = e.target.value;
-    setSelectedCareerId(newId);
+  const specializationOptions = useMemo(
+    () => [
+      { value: 'general', label: 'General Tech Careers', icon: '🌐' },
+      ...careerData.map((c) => ({
+        value: c.id,
+        label: c.title,
+        icon: c.icon
+      }))
+    ],
+    []
+  );
+
+  const handleCareerChange = (newId) => {
     if (newId === 'general') {
       setSearchParams({});
     } else {
@@ -45,43 +58,13 @@ function MentorPage() {
             Get instant answers to roadmap questions, interview hurdles, and daily work expectations.
           </p>
 
-          <div style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: '12px',
-            background: 'var(--bg-secondary)',
-            border: '2px solid var(--border-color)',
-            padding: '8px 16px',
-            borderRadius: '4px',
-            boxShadow: 'var(--shadow-md)'
-          }}>
-            <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.94rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: 'var(--text-secondary)', fontWeight: 700 }}>
-              Specialization Mode:
-            </span>
-            <select
-              value={selectedCareerId}
-              onChange={handleCareerChange}
-              style={{
-                background: 'var(--accent-secondary)',
-                color: '#141210',
-                border: '2px solid #000000',
-                borderRadius: '0px',
-                padding: '6px 12px',
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.06rem',
-                fontWeight: 700,
-                outline: 'none',
-                cursor: 'pointer'
-              }}
-            >
-              <option value="general">🌐 General Tech Careers</option>
-              {careerData.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.icon} {c.title}
-                </option>
-              ))}
-            </select>
-          </div>
+          <NeoSelect
+            label="Specialization Mode:"
+            ariaLabel="Select AI Career Mentor specialization"
+            options={specializationOptions}
+            value={selectedCareerId}
+            onChange={handleCareerChange}
+          />
         </div>
 
         <AIMentor career={currentCareer} />
