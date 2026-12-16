@@ -49,10 +49,7 @@
   transform: translateY(calc(-100% - 140px));
 }
 
-/*
- * Keep no z-index, transform, or overflow on mix-blend-mode: difference wrappers
- * so foreground #edeee5 cream text inverts to #000000 over cream and #edeee5 over the #000000 dome.
- */
+
 .ff-preloader-center {
   position: relative;
   display: flex;
