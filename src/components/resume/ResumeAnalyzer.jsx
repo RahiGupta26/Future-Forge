@@ -2,7 +2,8 @@ import { useState } from 'react';
 import AnimatedCounter from '../common/AnimatedCounter';
 import '../../styles/ResumeAnalyzer.css';
 
-const GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN || '';
+const ENV_GITHUB_TOKEN = import.meta.env.VITE_GITHUB_TOKEN || '';
+const GITHUB_TOKEN_STORAGE_KEY = 'futureforge_github_token';
 
 function ResumeAnalyzer({ career }) {
   const [resumeText, setResumeText] = useState('');
@@ -10,10 +11,12 @@ function ResumeAnalyzer({ career }) {
   const [isAnalyzing, setIsAnalyzing] = useState(false);
 
   const [githubUsername, setGithubUsername] = useState('');
+  const [githubTokenInput, setGithubTokenInput] = useState('');
   const [githubUser, setGithubUser] = useState(null);
   const [githubRepos, setGithubRepos] = useState([]);
   const [githubLoading, setGithubLoading] = useState(false);
   const [githubError, setGithubError] = useState(null);
+  const [needsTokenPrompt, setNeedsTokenPrompt] = useState(false);
 
   const analyzeResume = () => {
     if (!resumeText.trim()) return;
@@ -75,21 +78,27 @@ function ResumeAnalyzer({ career }) {
   };
 
   // Consuming GitHub REST API with fetch, loading, error, and retry
-  const fetchGitHubProfile = async () => {
+  const fetchGitHubProfile = async (overrideToken) => {
     const trimmed = githubUsername.trim();
     if (!trimmed) {
       setGithubError('Please enter a GitHub username.');
       return;
     }
 
+    const storedToken = typeof window !== 'undefined'
+      ? window.localStorage.getItem(GITHUB_TOKEN_STORAGE_KEY) || ''
+      : '';
+    const activeToken = (typeof overrideToken === 'string' ? overrideToken.trim() : '') || ENV_GITHUB_TOKEN || storedToken;
+
     setGithubLoading(true);
     setGithubError(null);
+    setNeedsTokenPrompt(false);
     setGithubUser(null);
     setGithubRepos([]);
 
     const headers = {
       Accept: 'application/vnd.github+json',
-      ...(GITHUB_TOKEN ? { Authorization: `Bearer ${GITHUB_TOKEN}` } : {}),
+      ...(activeToken ? { Authorization: `Bearer ${activeToken}` } : {}),
     };
 
     try {
@@ -100,12 +109,19 @@ function ResumeAnalyzer({ career }) {
         if (userRes.status === 404) {
           throw new Error(`GitHub user "${trimmed}" not found.`);
         } else if (userRes.status === 401) {
-          throw new Error('GitHub token is invalid or expired. Check VITE_GITHUB_TOKEN in .env.');
+          if (typeof window !== 'undefined') {
+            window.localStorage.removeItem(GITHUB_TOKEN_STORAGE_KEY);
+          }
+          setNeedsTokenPrompt(true);
+          throw new Error('GitHub token is invalid or expired. Check VITE_GITHUB_TOKEN in .env or enter a valid token.');
         } else if (userRes.status === 403) {
+          if (!activeToken) {
+            setNeedsTokenPrompt(true);
+          }
           throw new Error(
-            GITHUB_TOKEN
+            activeToken
               ? 'GitHub API rate limit reached. Please try again later.'
-              : 'GitHub API rate limit reached. Add VITE_GITHUB_TOKEN to .env or try again later.'
+              : 'GitHub API rate limit reached. Add VITE_GITHUB_TOKEN to .env or paste a token below.'
           );
         } else {
           throw new Error(`Failed to load GitHub profile (${userRes.status}).`);
@@ -192,7 +208,7 @@ function ResumeAnalyzer({ career }) {
                 />
                 <button
                   type="button"
-                  onClick={fetchGitHubProfile}
+                  onClick={() => fetchGitHubProfile()}
                   disabled={githubLoading || !githubUsername.trim()}
                   className="bs-shadow-press"
                   style={{
@@ -223,26 +239,73 @@ function ResumeAnalyzer({ career }) {
                   border: '2px solid #000000',
                   color: '#141210',
                   fontSize: '0.98rem',
-                  fontWeight: 600,
-                  display: 'flex',
-                  justifyContent: 'space-between',
-                  alignItems: 'center',
-                  gap: '12px'
+                  fontWeight: 600
                 }}>
-                  <span>{githubError}</span>
-                  <button
-                    onClick={fetchGitHubProfile}
-                    style={{
-                      background: 'none',
-                      border: 'none',
-                      color: '#141210',
-                      fontWeight: 800,
-                      cursor: 'pointer',
-                      textDecoration: 'underline'
-                    }}
-                  >
-                    Retry
-                  </button>
+                  <div style={{
+                    display: 'flex',
+                    justifyContent: 'space-between',
+                    alignItems: 'center',
+                    gap: '12px'
+                  }}>
+                    <span>{githubError}</span>
+                    <button
+                      type="button"
+                      onClick={() => fetchGitHubProfile()}
+                      style={{
+                        background: 'none',
+                        border: 'none',
+                        color: '#141210',
+                        fontWeight: 800,
+                        cursor: 'pointer',
+                        textDecoration: 'underline'
+                      }}
+                    >
+                      Retry
+                    </button>
+                  </div>
+
+                  {needsTokenPrompt && (
+                    <div style={{ display: 'flex', gap: '8px', marginTop: '10px' }}>
+                      <input
+                        type="password"
+                        value={githubTokenInput}
+                        onChange={(e) => setGithubTokenInput(e.target.value)}
+                        placeholder="Paste GitHub token (saved locally in browser)..."
+                        style={{
+                          flex: 1,
+                          padding: '6px 10px',
+                          borderRadius: '4px',
+                          border: '2px solid #000000',
+                          background: 'var(--bg-secondary)',
+                          color: 'var(--text-primary)',
+                          fontSize: '0.88rem'
+                        }}
+                      />
+                      <button
+                        type="button"
+                        disabled={!githubTokenInput.trim()}
+                        onClick={() => {
+                          const token = githubTokenInput.trim();
+                          if (!token) return;
+                          window.localStorage.setItem(GITHUB_TOKEN_STORAGE_KEY, token);
+                          setGithubTokenInput('');
+                          fetchGitHubProfile(token);
+                        }}
+                        style={{
+                          padding: '6px 12px',
+                          borderRadius: '4px',
+                          border: '2px solid #000000',
+                          background: 'var(--accent-secondary)',
+                          color: '#141210',
+                          fontWeight: 700,
+                          fontSize: '0.85rem',
+                          cursor: githubTokenInput.trim() ? 'pointer' : 'not-allowed'
+                        }}
+                      >
+                        Save & Retry
+                      </button>
+                    </div>
+                  )}
                 </div>
               )}
 
