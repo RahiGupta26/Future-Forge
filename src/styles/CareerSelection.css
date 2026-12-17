@@ -30,6 +30,31 @@
   box-shadow: var(--shadow-lg);
 }
 
+.career-bookmark-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: var(--bg-ivory);
+  color: #141210;
+  border-radius: 4px;
+  width: 38px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.career-bookmark-btn.is-bookmarked {
+  background: var(--accent-soft-rose);
+  color: #141210;
+}
+
+body.dark-theme .career-bookmark-btn:not(.is-bookmarked) {
+  color: #ffffff;
+}
+
 .career-card-icon {
   width: 58px;
   height: 58px;
@@ -103,6 +128,56 @@
 
 .career-card-cta:hover .career-card-cta-arrow {
   transform: translate(4px, -2px);
+}
+
+.careers-pagination {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.careers-page-btn {
+  min-width: 42px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 4px;
+  border: 2px solid var(--border-color);
+  box-shadow: var(--shadow-btn);
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.15s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.15s ease, color 0.15s ease;
+}
+
+.careers-page-btn:hover:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.careers-page-btn:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+.careers-page-btn.is-active {
+  background: var(--accent-primary);
+  color: #FFFFFF;
+}
+
+.careers-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
 }
 
 @media (max-width: 1024px) {
